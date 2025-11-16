@@ -1,0 +1,47 @@
+---
+- name: Configure ET_App EC2 instance using dynamic inventory
+  hosts: aws_ec2
+  become: yes
+  gather_facts: yes
+  tasks:
+    - name: Display EC2 instance information
+      debug:
+        msg: |
+          Host: {{ inventory_hostname }}
+
+    - name: Install Docker
+      shell:
+        cmd: |
+          pwd
+          curl -fsSL https://get.docker.com -o get-docker.sh
+          sudo sh ./get-docker.sh
+
+    #   register: docker_installation
+    
+    # - name: Show Docker installation output
+    #   debug:
+    #     var: docker_installation.stdout_lines
+
+    - name: Start Docker service
+      service:
+        name: docker
+        state: started
+        enabled: yes
+    
+    - name: Add ubuntu user to docker group
+      user:
+        name: ubuntu
+        groups: docker
+        append: yes
+
+    - name: Clone the ET repo
+      git:
+        repo: 'https://github.com/KrishnaChaitanya20/Event_Ticketing.git'
+        clone: yes
+        dest: /home/ubuntu/app
+  
+    - name: Run docker compose up
+      shell: docker compose up -d
+      args:
+        chdir: /home/ubuntu/app
+
