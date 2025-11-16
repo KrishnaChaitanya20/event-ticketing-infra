@@ -1,0 +1,54 @@
+# ============================
+# Global OS / Editor ignores
+# ============================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+.idea/
+.vscode/
+*.bak
+
+# ============================
+# Ansible
+# ============================
+*.retry
+*.facts
+__pycache__/
+*.pyc
+*.pyo
+
+# Ansible local cache
+.ansible/
+ansible.log
+
+# ============================
+# Terraform
+# ============================
+
+# Local terraform directories
+**/.terraform/
+**/.terraform/*
+
+# State files
+**/terraform.tfstate
+**/terraform.tfstate.backup
+
+# Sensitive variable files
+**/terraform.tfvars
+**/*.auto.tfvars
+
+# Terraform crash logs
+crash.log
+crash.*.log
+
+# Terraform lock file
+**/.terraform.lock.hcl
+
+
+# ============================
+# Miscellaneous
+# ============================
+infra_old/
